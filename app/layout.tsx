@@ -2,10 +2,13 @@ import type { Metadata } from "next";
 import { Schibsted_Grotesk, Martian_Mono, Geist } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
-import LightRays from '../components/LightRays';
+import LightRays from "../components/LightRays";
 import NavBar from "@/components/navBar";
+import { PostHogProvider } from "./providers";
+import PostHogPageView from "./PostHogPageView";
+import { Suspense } from "react";
 
-const geist = Geist({ subsets: ['latin'], variable: '--font-sans' });
+const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
 const schibstedGrotesk = Schibsted_Grotesk({
   variable: "--font-Schibsted-Grotesk",
@@ -29,33 +32,36 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={cn("font-sans", geist.variable)}>
-      <body
-        className={`${schibstedGrotesk.variable} ${martianMono.variable} min-h-screen antialiased`}
-      >
-        <NavBar />
+      <PostHogProvider>
+        <body
+          className={`${schibstedGrotesk.variable} ${martianMono.variable} min-h-screen antialiased`}
+        >
+          <Suspense fallback={null}>
+            <PostHogPageView />
+          </Suspense>
+          <NavBar />
 
-        <div className="absolute inset-0 top-0 z-[-1] min-h-screen">
-          <LightRays
-            raysOrigin="top-center-offset"
-            raysColor="#5dfeca"
-            raysSpeed={0.5}
-            lightSpread={0.9}
-            rayLength={1.4}
-            followMouse={true}
-            mouseInfluence={0.02}
-            noiseAmount={0.0}
-            distortion={0.1}
-            className="custom-rays"
-            pulsating={false}
-            fadeDistance={1}
-            saturation={1}
-          />
-        </div>
+          <div className="absolute inset-0 top-0 z-[-1] min-h-screen">
+            <LightRays
+              raysOrigin="top-center-offset"
+              raysColor="#5dfeca"
+              raysSpeed={0.5}
+              lightSpread={0.9}
+              rayLength={1.4}
+              followMouse={true}
+              mouseInfluence={0.02}
+              noiseAmount={0.0}
+              distortion={0.1}
+              className="custom-rays"
+              pulsating={false}
+              fadeDistance={1}
+              saturation={1}
+            />
+          </div>
 
-        <main>
-          {children}
-        </main>
-      </body>
+          <main>{children}</main>
+        </body>
+      </PostHogProvider>
     </html>
   );
 }

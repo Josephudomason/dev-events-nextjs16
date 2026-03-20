@@ -14,6 +14,17 @@ pnpm dev
 bun dev
 ```
 
+## PostHog setup (US cloud)
+
+This app is wired to initialize PostHog from environment variables. Create a `.env.local` file in the project root with:
+
+```bash
+NEXT_PUBLIC_POSTHOG_KEY=phc_your_posthog_project_api_key_here
+NEXT_PUBLIC_POSTHOG_HOST=https://us.i.posthog.com
+```
+
+Then restart the dev server.
+
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
